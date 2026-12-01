@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { Fragment, useEffect, useState } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
 import { HiMenu, HiX } from 'react-icons/hi'
 import { useContent } from '../content/useContent'
@@ -54,9 +54,16 @@ export default function Header() {
 
         <nav className="header__nav" aria-label={t.nav.primary}>
           {navItems.map((item) => (
-            <Link key={item.id} to={{ pathname: '/', hash: `#${item.id}` }} className="header__link">
-              {item.label}
-            </Link>
+            <Fragment key={item.id}>
+              <Link to={{ pathname: '/', hash: `#${item.id}` }} className="header__link">
+                {item.label}
+              </Link>
+              {item.id === 'work' && (
+                <NavLink to="/playground" className="header__link">
+                  {t.nav.playground}
+                </NavLink>
+              )}
+            </Fragment>
           ))}
           <NavLink to="/cv" className="header__link">
             {t.nav.cv}
@@ -83,9 +90,16 @@ export default function Header() {
         <div id="mobile-menu" className="mobile-menu">
           <nav className="wrap mobile-menu__nav" aria-label={t.nav.mobile}>
             {navItems.map((item) => (
-              <Link key={item.id} to={{ pathname: '/', hash: `#${item.id}` }} className="mobile-menu__link" onClick={close}>
-                {item.label}
-              </Link>
+              <Fragment key={item.id}>
+                <Link to={{ pathname: '/', hash: `#${item.id}` }} className="mobile-menu__link" onClick={close}>
+                  {item.label}
+                </Link>
+                {item.id === 'work' && (
+                  <Link to="/playground" className="mobile-menu__link" onClick={close}>
+                    {t.nav.playground}
+                  </Link>
+                )}
+              </Fragment>
             ))}
             <Link to="/cv" className="mobile-menu__link" onClick={close}>
               {t.nav.cv}

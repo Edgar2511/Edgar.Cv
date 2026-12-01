@@ -11,17 +11,17 @@ const GH = 'https://github.com/Edgar2511/'
  */
 export const playground: PlaygroundItem[] = [
   {
-    slug: 'chats-manager',
-    name: 'Chats Manager',
-    kind: 'app',
-    year: '2025',
-    description:
-      'A support-ticket dashboard: a statistics card with period filters and a ticket list with status tabs, sorting and pagination. All data is mock data created in the browser.',
-    tech: ['React', 'TypeScript', 'Effector', 'Tailwind CSS', 'Recharts'],
-    demoHref: 'playground/chats-manager/',
-    github: `${GH}chats-manager`,
-    image: 'playground/chats-manager.jpg',
-    imageAlt: 'A statistics card with a donut chart above a list of tickets with status labels.',
+    slug: 'cards',
+    name: 'Cards',
+    kind: 'vanilla',
+    year: '2023',
+    description: 'An expanding image gallery: click a card and it grows while the others shrink, driven by one CSS flex transition and a class toggle.',
+    tech: ['HTML', 'CSS', 'JavaScript'],
+    credit: 'Photos from Unsplash.',
+    demoHref: 'playground/cards/',
+    github: `${GH}projects`,
+    image: 'playground/cards.jpg',
+    imageAlt: 'A gallery of five car photographs with the third card expanded.',
   },
   {
     slug: 'aim-training',
@@ -50,19 +50,6 @@ export const playground: PlaygroundItem[] = [
     imageAlt: 'A slider with a coloured title panel on the left and a photograph on the right.',
   },
   {
-    slug: 'cards',
-    name: 'Cards',
-    kind: 'vanilla',
-    year: '2023',
-    description: 'An expanding image gallery: click a card and it grows while the others shrink, driven by one CSS flex transition and a class toggle.',
-    tech: ['HTML', 'CSS', 'JavaScript'],
-    credit: 'Photos from Unsplash.',
-    demoHref: 'playground/cards/',
-    github: `${GH}projects`,
-    image: 'playground/cards.jpg',
-    imageAlt: 'A gallery of five car photographs with the third card expanded.',
-  },
-  {
     slug: 'drag-n-drop',
     name: 'Drag & Drop',
     kind: 'vanilla',
@@ -87,5 +74,18 @@ export const playground: PlaygroundItem[] = [
     github: `${GH}desk`,
     image: 'playground/desk.jpg',
     imageAlt: 'A grid of dark squares with some glowing in colour along the pointer path.',
+  },
+  {
+    slug: 'chats-manager',
+    name: 'Chats Manager',
+    kind: 'app',
+    year: '2025',
+    description:
+      'A support-ticket dashboard: a statistics card with period filters and a ticket list with status tabs, sorting and pagination. All data is mock data created in the browser.',
+    tech: ['React', 'TypeScript', 'Effector', 'Tailwind CSS', 'Recharts'],
+    demoHref: 'playground/chats-manager/',
+    github: `${GH}chats-manager`,
+    image: 'playground/chats-manager.jpg',
+    imageAlt: 'A statistics card with a donut chart above a list of tickets with status labels.',
   },
 ]

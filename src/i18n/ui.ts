@@ -8,7 +8,7 @@ export interface UiStrings {
   homeAria: (name: string) => string
   theme: { toLight: string; toDark: string }
   menu: { open: string; close: string }
-  nav: { work: string; experience: string; skills: string; contact: string; cv: string; primary: string; mobile: string }
+  nav: { work: string; playground: string; experience: string; skills: string; contact: string; cv: string; primary: string; mobile: string }
   opensInNewTab: string
   hero: { download: string; seeWork: string; contact: string; profiles: string }
   about: { title: string; focus: string }
@@ -43,7 +43,7 @@ export interface UiStrings {
   }
   demo: { launch: string; desktop: string; phone: string; previewSize: string; fullScreen: string; frameTitle: (name: string) => string }
   cv: { title: string; download: string; print: string; note: string }
-  playground: { title: string; lead: string; open: string; source: string; back: string; workLead: string; kind: Record<PlaygroundKind, string> }
+  playground: { title: string; lead: string; groups: Record<PlaygroundKind, { title: string; sub: string }>; open: string; source: string; back: string; workLead: string; kind: Record<PlaygroundKind, string> }
   notFound: { title: string; text: string; back: string }
   footer: { copyright: (year: number, name: string) => string; fonts: string }
   titles: { home: string; cv: string; notFound: string; playground: string; project: (name: string) => string }
@@ -55,7 +55,7 @@ const en: UiStrings = {
   homeAria: (name) => `${name}, home`,
   theme: { toLight: 'Switch to light theme', toDark: 'Switch to dark theme' },
   menu: { open: 'Open menu', close: 'Close menu' },
-  nav: { work: 'Work', experience: 'Experience', skills: 'Skills', contact: 'Contact', cv: 'CV', primary: 'Primary', mobile: 'Mobile' },
+  nav: { work: 'Work', playground: 'Playground', experience: 'Experience', skills: 'Skills', contact: 'Contact', cv: 'CV', primary: 'Primary', mobile: 'Mobile' },
   opensInNewTab: '(opens in a new tab)',
   hero: { download: 'Download CV', seeWork: 'See the work', contact: 'Contact', profiles: 'Profiles' },
   about: { title: 'About', focus: 'Areas of focus' },
@@ -119,8 +119,12 @@ const en: UiStrings = {
   },
   playground: {
     title: 'JavaScript Playground',
-    lead: 'Small standalone projects, separate from my client work. Five are early learning projects from 2023, built while following an online JavaScript course; they show where I started and are not recent commercial work. The sixth is a front-end project built on mock data.',
-    open: 'Open demo',
+    lead: 'Smaller standalone projects, separate from my client work. Every one has a working live demo you can open and try.',
+    groups: {
+      vanilla: { title: 'Early learning projects, 2023', sub: 'Built while following an online JavaScript course, in plain HTML, CSS and JavaScript with no dependencies. They show where I started and are not recent commercial work.' },
+      app: { title: 'Front-end project with mock data', sub: 'A React and TypeScript project from 2025. All data is mock data created in the browser; there is no backend.' },
+    },
+    open: 'Live demo',
     source: 'Source on GitHub',
     back: 'Back to the portfolio',
     workLead: 'Smaller standalone projects: early learning exercises from 2023 and a front-end project with mock data.',
@@ -143,7 +147,7 @@ const ru: UiStrings = {
   homeAria: (name) => `${name}, на главную`,
   theme: { toLight: 'Включить светлую тему', toDark: 'Включить тёмную тему' },
   menu: { open: 'Открыть меню', close: 'Закрыть меню' },
-  nav: { work: 'Работы', experience: 'Опыт', skills: 'Навыки', contact: 'Контакты', cv: 'Резюме', primary: 'Основная навигация', mobile: 'Мобильная навигация' },
+  nav: { work: 'Работы', playground: 'Песочница', experience: 'Опыт', skills: 'Навыки', contact: 'Контакты', cv: 'Резюме', primary: 'Основная навигация', mobile: 'Мобильная навигация' },
   opensInNewTab: '(откроется в новой вкладке)',
   hero: { download: 'Скачать резюме', seeWork: 'Смотреть работы', contact: 'Связаться', profiles: 'Профили' },
   about: { title: 'Обо мне', focus: 'Направления работы' },
@@ -207,8 +211,12 @@ const ru: UiStrings = {
   },
   playground: {
     title: 'Песочница JavaScript',
-    lead: 'Небольшие самостоятельные проекты, не связанные с клиентской работой. Пять из них — ранние учебные проекты 2023 года, сделанные во время онлайн-курса по JavaScript: они показывают, с чего я начинал, и не являются недавней коммерческой работой. Шестой — фронтенд-проект на демонстрационных данных.',
-    open: 'Открыть демо',
+    lead: 'Небольшие самостоятельные проекты, не связанные с клиентской работой. У каждого есть рабочая живая демо-версия, которую можно открыть и попробовать.',
+    groups: {
+      vanilla: { title: 'Ранние учебные проекты, 2023', sub: 'Сделаны во время онлайн-курса по JavaScript на обычных HTML, CSS и JavaScript, без зависимостей. Они показывают, с чего я начинал, и не являются недавней коммерческой работой.' },
+      app: { title: 'Фронтенд-проект на демонстрационных данных', sub: 'Проект на React и TypeScript, 2025 год. Все данные демонстрационные и создаются в браузере; бэкенда нет.' },
+    },
+    open: 'Живое демо',
     source: 'Исходный код на GitHub',
     back: 'Назад к портфолио',
     workLead: 'Небольшие самостоятельные проекты: ранние учебные упражнения 2023 года и фронтенд-проект на демонстрационных данных.',
@@ -231,7 +239,7 @@ const hy: UiStrings = {
   homeAria: (name) => `${name}, գլխավոր էջ`,
   theme: { toLight: 'Միացնել բաց թեման', toDark: 'Միացնել մուգ թեման' },
   menu: { open: 'Բացել մենյուն', close: 'Փակել մենյուն' },
-  nav: { work: 'Աշխատանքներ', experience: 'Փորձ', skills: 'Հմտություններ', contact: 'Կապ', cv: 'Ռեզյումե', primary: 'Հիմնական նավիգացիա', mobile: 'Բջջային նավիգացիա' },
+  nav: { work: 'Աշխատանքներ', playground: 'Փորձարկումներ', experience: 'Փորձ', skills: 'Հմտություններ', contact: 'Կապ', cv: 'Ռեզյումե', primary: 'Հիմնական նավիգացիա', mobile: 'Բջջային նավիգացիա' },
   opensInNewTab: '(կբացվի նոր ներդիրում)',
   hero: { download: 'Ներբեռնել ռեզյումեն', seeWork: 'Տեսնել աշխատանքները', contact: 'Կապ', profiles: 'Պրոֆիլներ' },
   about: { title: 'Իմ մասին', focus: 'Ուղղություններ' },
@@ -294,9 +302,13 @@ const hy: UiStrings = {
     note: 'Ռեզյումեն անգլերեն է, որպեսզի ռեկրուտերները և թեկնածուների հետևման համակարգերը կարողանան այն հուսալիորեն կարդալ։',
   },
   playground: {
-    title: 'JavaScript-ի փորձեր',
-    lead: 'Փոքր ինքնուրույն նախագծեր, որոնք կապ չունեն հաճախորդների համար արված աշխատանքի հետ։ Դրանցից հինգը 2023 թվականի վաղ ուսումնական նախագծեր են, որոնք ստեղծել եմ JavaScript-ի առցանց դասընթացի ընթացքում. դրանք ցույց են տալիս, թե որտեղից եմ սկսել, և վերջին շրջանի առևտրային աշխատանք չեն։ Վեցերորդը frontend նախագիծ է՝ ցուցադրական տվյալներով։',
-    open: 'Բացել դեմոն',
+    title: 'JavaScript-ի փորձարկումներ',
+    lead: 'Փոքր ինքնուրույն նախագծեր, որոնք կապ չունեն հաճախորդների համար արված աշխատանքի հետ։ Յուրաքանչյուրն ունի աշխատող կենդանի դեմո, որը կարող եք բացել և փորձել։',
+    groups: {
+      vanilla: { title: 'Վաղ ուսումնական նախագծեր, 2023', sub: 'Ստեղծվել են JavaScript-ի առցանց դասընթացի ընթացքում՝ սովորական HTML-ով, CSS-ով և JavaScript-ով, առանց կախվածությունների։ Դրանք ցույց են տալիս, թե որտեղից եմ սկսել, և վերջին շրջանի առևտրային աշխատանք չեն։' },
+      app: { title: 'Frontend նախագիծ ցուցադրական տվյալներով', sub: 'React և TypeScript նախագիծ, 2025 թ.։ Բոլոր տվյալները ցուցադրական են և ստեղծվում են դիտարկիչում. backend չկա։' },
+    },
+    open: 'Կենդանի դեմո',
     source: 'Սկզբնական կոդը GitHub-ում',
     back: 'Վերադառնալ պորտֆոլիո',
     workLead: 'Փոքր ինքնուրույն նախագծեր՝ 2023 թվականի վաղ ուսումնական վարժանքներ և frontend նախագիծ ցուցադրական տվյալներով։',
@@ -305,7 +317,7 @@ const hy: UiStrings = {
   notFound: { title: 'Այդպիսի էջ գոյություն չունի։', text: 'Հնարավոր է՝ հասցեն սխալ է գրված, կամ էջը տեղափոխվել է։', back: 'Վերադառնալ պորտֆոլիո' },
   footer: { copyright: (year, name) => `© ${year} ${name}։`, fonts: 'Տառատեսակներ՝ Bricolage Grotesque և Instrument Sans։' },
   titles: {
-    playground: 'JavaScript-ի փորձեր — Edgar Voskanayan',
+    playground: 'JavaScript-ի փորձարկումներ — Edgar Voskanayan',
     home: 'Edgar Voskanayan — Frontend ծրագրավորող (React, TypeScript, Next.js)',
     cv: 'Ռեզյումե — Edgar Voskanayan',
     notFound: 'Էջը չի գտնվել — Edgar Voskanayan',

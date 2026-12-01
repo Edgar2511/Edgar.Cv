@@ -62,8 +62,14 @@
 /* JavaScript Playground */
 .pg__head { padding-top: calc(var(--header-h) + var(--s-6)); padding-bottom: var(--s-4); }
 .pg__head .pp__lead { max-width: 56ch; }
-.pg__list { list-style: none; padding: 0; margin-top: var(--s-7); gap: var(--s-8); }
+.pg__group { margin-top: var(--s-8); }
+.pg__group-head { max-width: 62ch; }
+.pg__group-title { font-size: var(--step-3); font-weight: 700; letter-spacing: -0.02em; line-height: 1.1; }
+.pg__group-sub { margin-top: var(--s-3); color: var(--muted); }
+.pg__list { list-style: none; padding: 0; margin-top: var(--s-6); gap: var(--s-8); }
 .pg__item .feature__name { font-size: clamp(2rem, 3.6vw, 3.25rem); }
 .pg__item .feature__tagline { font-size: var(--step-0); max-width: 38ch; }
 .pg__note { margin-top: var(--s-3); max-width: 38ch; color: var(--text); font-weight: 500; }
 .pg__credit { margin-top: var(--s-2); font-size: var(--step--1); color: var(--muted); }
+.pg__head .pp__title { font-size: clamp(2.25rem, 10vw, var(--step-4)); overflow-wrap: anywhere; }
+.pg__group-title { overflow-wrap: anywhere; }
