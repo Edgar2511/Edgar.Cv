@@ -1,0 +1,92 @@
+# Netlify configuration (free plan, static hosting only).
+#
+# The site is prebuilt: the two project demos come from private sources that are not in this repo,
+# so deploy the already-built dist/ (see README) instead of relying on a remote build.
+# The [build] section lets a Git-connected Netlify build work too, because public/demos is committed.
+
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"
+  SITE_BASE = "/"
+
+# Demo folders use relative asset paths, so they must be requested with a trailing slash.
+[[redirects]]
+  from = "/demos/tracker"
+  to = "/demos/tracker/"
+  status = 301
+
+[[redirects]]
+  from = "/demos/chat"
+  to = "/demos/chat/"
+  status = 301
+
+# Playground demos also use relative asset paths.
+[[redirects]]
+  from = "/playground/cards"
+  to = "/playground/cards/"
+  status = 301
+
+[[redirects]]
+  from = "/playground/drag-n-drop"
+  to = "/playground/drag-n-drop/"
+  status = 301
+
+[[redirects]]
+  from = "/playground/slider"
+  to = "/playground/slider/"
+  status = 301
+
+[[redirects]]
+  from = "/playground/desk"
+  to = "/playground/desk/"
+  status = 301
+
+[[redirects]]
+  from = "/playground/aim-training"
+  to = "/playground/aim-training/"
+  status = 301
+
+[[redirects]]
+  from = "/playground/chats-manager"
+  to = "/playground/chats-manager/"
+  status = 301
+
+# Known routes (/cv, /playground, /projects/*, /demos/*) are real files and are served as they are.
+# Anything else gets the app's own "Page not found" screen, with a proper 404 status.
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 404
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    X-Frame-Options = "SAMEORIGIN"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=(), payment=()"
+
+# Hashed build output never changes under the same name.
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/demos/*/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/playground/chats-manager/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+# The CV can be updated under the same name, so let browsers revalidate it.
+[[headers]]
+  for = "/Edgar_Voskanayan_CV.pdf"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"

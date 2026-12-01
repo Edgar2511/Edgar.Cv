@@ -1,40 +1,33 @@
-import Header from "./components/Header";
-import Hero from "./components/Hero";
-import About from "./components/About";
-import Skills from "./components/Skills";
-import Experience from "./components/Experience";
-import Projects from "./components/Projects";
-import Education from "./components/Education";
-import Languages from "./components/Languages";
-import Contacts from "./components/Contacts";
-import Footer from "./components/Footer";
-import "./App.css";
-import "./styles/sections.css";
+import { Route, Routes } from 'react-router-dom'
+import Footer from './components/Footer'
+import Header from './components/Header'
+import ScrollManager from './components/ScrollManager'
+import { useT } from './i18n/useT'
+import CvPage from './pages/CvPage'
+import Home from './pages/Home'
+import NotFound from './pages/NotFound'
+import Playground from './pages/Playground'
+import ProjectPage from './pages/ProjectPage'
 
-function App() {
+export default function App() {
+  const t = useT()
   return (
     <>
+      <a href="#main" className="skip-link">
+        {t.skip}
+      </a>
+      <ScrollManager />
       <Header />
-      <main>
-        <Hero />
-        <div className="divider" />
-        <About />
-        <div className="divider" />
-        <Skills />
-        <div className="divider" />
-        <Experience />
-        <div className="divider" />
-        <Projects />
-        <div className="divider" />
-        <Education />
-        <div className="divider" />
-        <Languages />
-        <div className="divider" />
-        <Contacts />
+      <main id="main" tabIndex={-1}>
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/projects/:slug" element={<ProjectPage />} />
+          <Route path="/cv" element={<CvPage />} />
+          <Route path="/playground" element={<Playground />} />
+          <Route path="*" element={<NotFound />} />
+        </Routes>
       </main>
       <Footer />
     </>
-  );
+  )
 }
-
-export default App;

@@ -5,16 +5,25 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc -b && vite build",
+    "build": "tsc -b && tsx --tsconfig tsconfig.node.json scripts/check-i18n.ts && vite build && tsx --tsconfig tsconfig.node.json scripts/spa-routes.ts",
     "lint": "eslint .",
     "preview": "vite preview",
-    "pdf": "tsx scripts/generate-cv-pdf.ts"
+    "pdf": "tsx --tsconfig tsconfig.node.json scripts/generate-cv-pdf.tsx",
+    "demos": "bash scripts/build-demos.sh",
+    "build:netlify": "SITE_BASE=/ npm run build",
+    "check:i18n": "tsx --tsconfig tsconfig.node.json scripts/check-i18n.ts",
+    "playground": "bash scripts/sync-playground.sh"
   },
   "dependencies": {
-    "framer-motion": "^12.38.0",
+    "@fontsource-variable/bricolage-grotesque": "^5.3.0",
+    "@fontsource-variable/geist-mono": "^5.3.0",
+    "@fontsource-variable/instrument-sans": "^5.3.0",
+    "@fontsource-variable/noto-sans-armenian": "^5.3.0",
+    "@fontsource-variable/onest": "^5.3.1",
     "react": "^19.2.4",
     "react-dom": "^19.2.4",
-    "react-icons": "^5.6.0"
+    "react-icons": "^5.6.0",
+    "react-router-dom": "^7.18.7"
   },
   "devDependencies": {
     "@eslint/js": "^9.39.4",

@@ -1,0 +1,1 @@
+import{c as n}from"./vendor-BTpt2JRB.js";import"./vendor-react-BzJ3WV5g.js";const p=300,r=768,E=n(e=>({open:!1,toggle(){e(o=>({open:!o.open}))},close(){e({open:!1})}}));export{r as MEMBERS_PANEL_INLINE_MIN_WIDTH,p as MEMBERS_PANEL_WIDTH,E as useMembersPanelStore};

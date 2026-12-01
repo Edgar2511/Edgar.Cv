@@ -1,0 +1,1 @@
+html[data-w3-call-dock="1"]:not([data-mobile="1"]) main header:first-child+*:not([data-call-dock-offset] *),html[data-w3-call-dock="1"]:not([data-mobile="1"]) main [data-call-dock-offset]{margin-top:var(--w3-call-dock-height, 0px)}

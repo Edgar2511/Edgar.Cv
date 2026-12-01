@@ -1,0 +1,76 @@
+/* Design tokens.
+   Palette (5 named values): cobalt #2230f5, signal #ff4f1f, ink #111111, paper #f5f6f8, slate #5a5e66.
+   Cobalt is the brand field (hero, focus, links). Signal is for marks and large type only: it does not
+   reach 4.5:1 on paper, so it is never used for small text on light surfaces. */
+:root {
+  color-scheme: light;
+
+  --font-display: 'Bricolage Grotesque Variable', 'Onest Variable', 'Noto Sans Armenian Variable', 'Arial Narrow', system-ui, sans-serif;
+  --font-text: 'Instrument Sans Variable', 'Onest Variable', 'Noto Sans Armenian Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'Geist Mono Variable', 'Noto Sans Armenian Variable', ui-monospace, 'SF Mono', Menlo, monospace;
+
+  /* Type scale (fluid) */
+  --step--1: clamp(0.8125rem, 0.79rem + 0.1vw, 0.875rem);
+  --step-0: clamp(1rem, 0.97rem + 0.15vw, 1.0625rem);
+  --step-1: clamp(1.2rem, 1.12rem + 0.4vw, 1.4rem);
+  --step-2: clamp(1.5rem, 1.3rem + 1vw, 2.1rem);
+  --step-3: clamp(2rem, 1.5rem + 2.4vw, 3.4rem);
+  --step-4: clamp(2.75rem, 1.7rem + 5vw, 6rem);
+  --leading-body: 1.6;
+
+  /* Space (4px base) */
+  --s-1: 0.25rem; --s-2: 0.5rem; --s-3: 0.75rem; --s-4: 1rem; --s-5: 1.5rem;
+  --s-6: 2rem; --s-7: 3rem; --s-8: 4.5rem; --s-9: 7rem; --s-10: 10rem;
+  --gutter: clamp(1.25rem, 4vw, 3rem);
+  --max: 80rem;
+  --header-h: 4rem;
+
+  --radius: 2px;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* Surfaces: light */
+  --cobalt: #2230f5;
+  --signal: #ff4f1f;
+  --bg: #f5f6f8;
+  --bg-2: #eaecf0;
+  --text: #111111;
+  --text-2: #3b3f47;
+  --muted: #5a5e66;
+  --rule: #c9ccd3;
+  --link: #2230f5;
+  --on-cobalt: #ffffff;
+  --mark: #ff4f1f;
+  --focus: #2230f5;
+  --btn-bg: #111111;
+  --btn-text: #f5f6f8;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #111111;
+  --bg-2: #1b1b1d;
+  --text: #f5f6f8;
+  --text-2: #cfd2d8;
+  --muted: #9fa3ab;
+  --rule: #34363b;
+  --link: #8a95ff;
+  --focus: #8a95ff;
+  --btn-bg: #f5f6f8;
+  --btn-text: #111111;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    color-scheme: dark;
+    --bg: #111111;
+    --bg-2: #1b1b1d;
+    --text: #f5f6f8;
+    --text-2: #cfd2d8;
+    --muted: #9fa3ab;
+    --rule: #34363b;
+    --link: #8a95ff;
+    --focus: #8a95ff;
+    --btn-bg: #f5f6f8;
+    --btn-text: #111111;
+  }
+}

@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>light-tracker-front</title>
+    <!-- Keep KEY in sync with THEME_STORAGE_KEY in src/lib/theme-storage.ts -->
+    <script>
+      (function () {
+        var KEY = 'light-tracker:ui-theme'
+        var pref = localStorage.getItem(KEY)
+        var systemDark = window.matchMedia(
+          '(prefers-color-scheme: dark)',
+        ).matches
+        var useDark = false
+        if (pref === 'dark') useDark = true
+        else if (pref === 'light') useDark = false
+        else useDark = systemDark
+        if (useDark) document.documentElement.classList.add('dark')
+      })()
+    </script>
+    <script type="module" crossorigin src="./assets/index-Chot543c.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CSe-3xgv.css">
+  </head>
+  <body>
+    <div id="root"></div>
+    <!-- Radix overlays: sibling of React root avoids insertBefore clashes with portals + reconciliation -->
+    <div id="app-portal-root"></div>
+  </body>
+</html>
+

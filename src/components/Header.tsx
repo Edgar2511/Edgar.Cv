@@ -1,131 +1,98 @@
-import { useState, useEffect, useCallback } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import { HiSun, HiMoon, HiMenu, HiX } from "react-icons/hi";
-import { cvData } from "../data/cv-data";
-import { useLang } from "../data/LangContext";
+import { useEffect, useState } from 'react'
+import { Link, NavLink, useLocation } from 'react-router-dom'
+import { HiMenu, HiX } from 'react-icons/hi'
+import { useContent } from '../content/useContent'
+import { useT } from '../i18n/useT'
+import { LanguageMenu } from './ui/LanguageMenu'
+import { ThemeToggle } from './ui/ThemeToggle'
 
-const navKeys = ["about", "skills", "experience", "projects", "education", "contact"] as const;
+const navIds = ['work', 'experience', 'skills', 'contact'] as const
 
 export default function Header() {
-  const { lang, setLang, t } = useLang();
-  const [scrolled, setScrolled] = useState(false);
-  const [theme, setTheme] = useState<"dark" | "light">("dark");
-  const [menuOpen, setMenuOpen] = useState(false);
+  const t = useT()
+  const { profile } = useContent()
+  const navItems = navIds.map((id) => ({ id, label: t.nav[id] }))
+  const { pathname } = useLocation()
+  const isHome = pathname === '/'
+  // The menu is open only for the page it was opened on, so navigating closes it.
+  const [openPath, setOpenPath] = useState<string | null>(null)
+  const open = openPath === pathname
+  const [pastHero, setPastHero] = useState(false)
 
-  const closeMenu = useCallback(() => setMenuOpen(false), []);
+  // Transparent over the cobalt hero, solid once it has scrolled away.
+  useEffect(() => {
+    if (!isHome) return
+    const hero = document.getElementById('hero')
+    if (!hero) return
+    const io = new IntersectionObserver(([entry]) => setPastHero(!entry.isIntersecting), {
+      rootMargin: '-64px 0px 0px 0px',
+    })
+    io.observe(hero)
+    return () => io.disconnect()
+  }, [isHome])
 
   useEffect(() => {
-    const saved = localStorage.getItem("theme") as "dark" | "light" | null;
-    const initial = saved || "dark";
-    setTheme(initial);
-    document.documentElement.setAttribute("data-theme", initial);
-  }, []);
+    if (!open) return
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setOpenPath(null)
+    document.addEventListener('keydown', onKey)
+    document.body.style.overflow = 'hidden'
+    return () => {
+      document.removeEventListener('keydown', onKey)
+      document.body.style.overflow = ''
+    }
+  }, [open])
 
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 40);
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
-
-  useEffect(() => {
-    document.body.style.overflow = menuOpen ? "hidden" : "";
-    return () => { document.body.style.overflow = ""; };
-  }, [menuOpen]);
-
-  const toggleTheme = () => {
-    const next = theme === "dark" ? "light" : "dark";
-    setTheme(next);
-    document.documentElement.setAttribute("data-theme", next);
-    localStorage.setItem("theme", next);
-  };
-
-  const toggleLang = () => setLang(lang === "en" ? "ru" : "en");
+  const overHero = isHome && !pastHero && !open
+  const close = () => setOpenPath(null)
 
   return (
-    <>
-      <motion.header
-        className={`header ${scrolled ? "header--scrolled" : ""}`}
-        initial={{ y: -80 }}
-        animate={{ y: 0 }}
-        transition={{ duration: 0.5, ease: "easeOut" }}
-      >
-        <div className="header__inner">
-          <a href="#" className="header__logo">
-            {cvData.name.split(" ")[0]}
-            <span>.</span>
-          </a>
+    <header className={`header${overHero ? ' header--over' : ''}`}>
+      <div className="wrap header__inner">
+        <Link to="/" className="header__brand" aria-label={t.homeAria(profile.name)} onClick={close}>
+          {profile.name}
+        </Link>
 
-          <nav className="header__nav header__nav--desktop">
-            {navKeys.map((key) => (
-              <a key={key} href={`#${key}`} className="header__link">
-                {t.nav[key]}
-              </a>
-            ))}
-          </nav>
+        <nav className="header__nav" aria-label={t.nav.primary}>
+          {navItems.map((item) => (
+            <Link key={item.id} to={{ pathname: '/', hash: `#${item.id}` }} className="header__link">
+              {item.label}
+            </Link>
+          ))}
+          <NavLink to="/cv" className="header__link">
+            {t.nav.cv}
+          </NavLink>
+        </nav>
 
-          <div className="header__actions">
-            <button className="header__lang-btn" onClick={toggleLang} aria-label="Toggle language">
-              {lang === "en" ? "RU" : "EN"}
-            </button>
-
-            <button className="header__theme-btn" onClick={toggleTheme} aria-label="Toggle theme">
-              {theme === "dark" ? <HiSun size={20} /> : <HiMoon size={20} />}
-            </button>
-
-            <button
-              className="header__menu-btn"
-              onClick={() => setMenuOpen(!menuOpen)}
-              aria-label="Toggle menu"
-            >
-              {menuOpen ? <HiX size={22} /> : <HiMenu size={22} />}
-            </button>
-          </div>
+        <div className="header__actions">
+          <LanguageMenu />
+          <ThemeToggle />
+          <button
+            type="button"
+            className="icon-btn header__menu-btn"
+            aria-expanded={open}
+            aria-controls="mobile-menu"
+            aria-label={open ? t.menu.close : t.menu.open}
+            onClick={() => setOpenPath(open ? null : pathname)}
+          >
+            {open ? <HiX size={22} aria-hidden /> : <HiMenu size={22} aria-hidden />}
+          </button>
         </div>
-      </motion.header>
+      </div>
 
-      <AnimatePresence>
-        {menuOpen && (
-          <>
-            <motion.div
-              className="sidebar-overlay"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: 0.25 }}
-              onClick={closeMenu}
-            />
-            <motion.nav
-              className="sidebar"
-              initial={{ x: "100%" }}
-              animate={{ x: 0 }}
-              exit={{ x: "100%" }}
-              transition={{ duration: 0.35, ease: [0.32, 0.72, 0, 1] }}
-            >
-              <div className="sidebar__header">
-                <span className="sidebar__title">Menu</span>
-                <button className="sidebar__close" onClick={closeMenu} aria-label="Close menu">
-                  <HiX size={22} />
-                </button>
-              </div>
-              <div className="sidebar__links">
-                {navKeys.map((key, i) => (
-                  <motion.a
-                    key={key}
-                    href={`#${key}`}
-                    className="sidebar__link"
-                    onClick={closeMenu}
-                    initial={{ opacity: 0, filter: "blur(4px)" }}
-                    animate={{ opacity: 1, filter: "blur(0px)" }}
-                    transition={{ delay: 0.25 + i * 0.06, duration: 0.35, ease: [0.25, 0.46, 0.45, 0.94] }}
-                  >
-                    {t.nav[key]}
-                  </motion.a>
-                ))}
-              </div>
-            </motion.nav>
-          </>
-        )}
-      </AnimatePresence>
-    </>
-  );
+      {open && (
+        <div id="mobile-menu" className="mobile-menu">
+          <nav className="wrap mobile-menu__nav" aria-label={t.nav.mobile}>
+            {navItems.map((item) => (
+              <Link key={item.id} to={{ pathname: '/', hash: `#${item.id}` }} className="mobile-menu__link" onClick={close}>
+                {item.label}
+              </Link>
+            ))}
+            <Link to="/cv" className="mobile-menu__link" onClick={close}>
+              {t.nav.cv}
+            </Link>
+          </nav>
+        </div>
+      )}
+    </header>
+  )
 }

@@ -1,0 +1,51 @@
+/* CV document. Plain, print-safe typography: system fonts, one column, no icons.
+   Also inlined into the PDF by scripts/generate-cv-pdf.tsx. */
+.cv-doc {
+  --cv-text: #111;
+  --cv-muted: #444;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 10pt;
+  line-height: 1.4;
+  color: var(--cv-text);
+  background: #fff;
+}
+.cv-doc h1, .cv-doc h2, .cv-doc h3 { color: var(--cv-text); letter-spacing: 0; }
+.cv-doc h1 { font-size: 22pt; line-height: 1.15; margin: 0 0 2pt; }
+.cv-doc__title { font-size: 11.5pt; font-weight: 700; margin: 0 0 4pt; color: var(--cv-text); }
+.cv-doc__contact { font-size: 9.5pt; color: var(--cv-muted); margin: 0; }
+.cv-doc h2 {
+  font-size: 10.5pt; text-transform: uppercase; letter-spacing: 0.06em;
+  border-bottom: 1px solid #999; padding-bottom: 2pt; margin: 12pt 0 6pt;
+  break-after: avoid;
+}
+.cv-doc h3 { font-size: 10.5pt; font-weight: 700; margin: 0; }
+.cv-doc p { margin: 0 0 4pt; }
+.cv-doc ul { margin: 3pt 0 3pt; padding-left: 14pt; list-style: disc; }
+.cv-doc li { margin: 0 0 2pt; }
+.cv-doc__row { display: flex; justify-content: space-between; align-items: baseline; gap: 12pt; }
+.cv-doc__row p { margin: 0; }
+.cv-doc__date { white-space: nowrap; font-size: 9.5pt; color: var(--cv-muted); }
+.cv-doc__entry { margin-bottom: 8pt; break-inside: avoid; }
+.cv-doc__entry--compact { margin-bottom: 4pt; }
+.cv-doc__tech { font-size: 9.5pt; color: var(--cv-muted); margin: 2pt 0 0; }
+.cv-doc__skills { list-style: none; padding: 0; }
+
+/* On the website the CV sits on a white sheet. */
+.cv-page { padding-block: calc(var(--header-h) + var(--s-7)) var(--s-9); }
+.cv-page__head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: var(--s-5); margin-bottom: var(--s-6); }
+.cv-page__title { font-size: var(--step-3); }
+.cv-page__note { margin-top: var(--s-2); max-width: 46ch; color: var(--muted); font-size: var(--step--1); }
+.cv-page__toolbar { display: flex; flex-wrap: wrap; gap: var(--s-3); }
+.cv-page__paper {
+  max-width: 52rem; margin-inline: auto; padding: clamp(1.25rem, 5vw, 3.25rem);
+  background: #fff; border: 1px solid var(--rule); border-radius: var(--radius);
+}
+@media (max-width: 36rem) { .cv-doc__row { flex-direction: column; gap: 0; } }
+
+@media print {
+  @page { size: A4; margin: 14mm; }
+  .header, .footer, .skip-link, .cv-page__head { display: none !important; }
+  body { background: #fff !important; }
+  .cv-page { padding: 0; max-width: none; }
+  .cv-page__paper { border: 0; box-shadow: none; padding: 0; max-width: none; }
+}
