@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Edgar Voskanayan — portfolio has moved</title>
+  <meta name="robots" content="noindex">
+  <link rel="canonical" href="https://edgar-voskanayan-portfolio.netlify.app/">
+  <style>body{font:16px/1.5 system-ui,sans-serif;margin:0;min-height:100vh;display:grid;place-items:center;padding:1rem;background:#f6f7f9;color:#111}a{color:#1d3fd1}</style>
+</head>
+<body>
+  <p>The portfolio has moved to <a href="https://edgar-voskanayan-portfolio.netlify.app/">edgar-voskanayan-portfolio.netlify.app</a>.</p>
+  <script>
+    // Old deep links such as /Edgar.Cv/cv or /Edgar.Cv/projects/dinely keep working; anything else goes home.
+    var rest = location.pathname.replace(/^\/Edgar\.Cv\/?/, '');
+    var known = /^(cv|playground|projects\/(lighttracker|securechat|telcell-market|tcm-ui-kit|dinely))\/?$/;
+    location.replace('https://edgar-voskanayan-portfolio.netlify.app/' + (known.test(rest) ? rest : ''));
+  </script>
+</body>
+</html>
